@@ -1,0 +1,146 @@
+.app-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  background: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  color: #222;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.app-wrapper.dark {
+  background: #0f0f0f;
+  color: #e0e0e0;
+}
+
+.toast-message {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-24px) scale(0.96);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1e1e1e;
+  color: #fff;
+  padding: 12px 18px 12px 14px;
+  border-radius: 12px;
+  border-left: 4px solid #ffb300;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  min-width: 220px;
+  max-width: 88vw;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toast-message.toast-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.toast-icon {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
+}
+
+.toast-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toast-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffb300;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.toast-desc {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e0e0e0;
+  white-space: nowrap;
+}
+
+.app-wrapper.dark .toast-message {
+  background: #121212;
+  border-left-color: #ffb300;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+}
+
+.app-wrapper.dark .toast-title {
+  color: #ffb300;
+}
+
+.app-wrapper.dark .toast-desc {
+  color: #cccccc;
+}
+
+/* ── Auth screens ─────────────────────────────────── */
+.auth-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 16px;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.auth-spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #e0e0e0;
+  border-top-color: #e63c0e;
+  border-radius: 50%;
+  animation: auth-spin 0.8s linear infinite;
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.auth-icon {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.auth-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #c0392b;
+  margin: 0;
+}
+
+.auth-msg {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.app-wrapper.dark .auth-spinner {
+  border-color: #333;
+  border-top-color: #ff6b3d;
+}
+
+.app-wrapper.dark .auth-title {
+  color: #ff6b6b;
+}
+
+.app-wrapper.dark .auth-msg {
+  color: #aaa;
+}

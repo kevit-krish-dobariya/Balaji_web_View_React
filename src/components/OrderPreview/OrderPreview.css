@@ -1,0 +1,905 @@
+/* Host wrapper generates no box of its own — mirrors Angular's inline
+   custom-element host, so e.g. the sticky header isn't trapped inside it. */
+.op-host {
+  display: contents;
+}
+
+.op-host .preview-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 36px 80px;
+}
+
+.op-host .preview-header {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid #ffc107;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.op-host .preview-header h2 {
+  margin: 0;
+  white-space: nowrap;
+  color: #1565c0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.dark .op-host .preview-header h2 {
+  color: #90caf9;
+}
+
+.op-host .preview-totals {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: bold;
+  background: #e3f0ff;
+  padding: 8px 16px;
+  border-radius: 10px;
+}
+
+.dark .op-host .preview-totals {
+  background: #0d2a4d;
+  color: #90caf9;
+}
+
+.op-host .header-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.op-host .hs-label::after {
+  content: ":";
+}
+
+.op-host .hs-value {
+  font-weight: bold;
+}
+
+.op-host .sep {
+  margin: 0 6px;
+  opacity: 0.4;
+}
+
+.op-host .preview-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 60px 0;
+  font-size: 14px;
+  color: #888;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.07);
+}
+
+.dark .op-host .preview-loading {
+  background: #1e1e1e;
+}
+
+.op-host .preview-spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #1565c0;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.dark .op-host .preview-spinner {
+  border-color: #333;
+  border-top-color: #90caf9;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.op-host .preview-empty {
+  text-align: center;
+  color: #aaa;
+  padding: 60px 0;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.07);
+}
+
+.dark .op-host .preview-empty {
+  background: #1e1e1e;
+}
+
+.op-host .table-scroll {
+  width: 100%;
+  overflow: auto;
+  border-radius: 8px;
+  isolation: isolate;
+  flex-grow: 1;
+  min-width: 0;
+  padding: 4px;
+}
+
+.op-host .preview-table-wrap {
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+  box-shadow:
+    0 6px 28px rgba(21, 101, 192, 0.1),
+    0 1.5px 6px rgba(0, 0, 0, 0.06);
+  border: 1.5px solid #dce8fb;
+}
+
+.dark .op-host .preview-table-wrap {
+  border-color: #2e2e2e;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.op-host .preview-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+/* Product name stays pinned on the left while the numbers scroll under it.
+   Sticky cells need a solid background, so they inherit the row's. */
+.op-host .preview-table thead th:nth-child(2),
+.op-host .preview-table td.preview-name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.op-host .preview-table thead th:nth-child(2) {
+  z-index: 2;
+  background: linear-gradient(135deg, #1251a3, #1976d2);
+}
+
+.op-host .preview-table td.preview-name {
+  background: inherit;
+}
+
+.op-host .preview-table th,
+.op-host .preview-table td {
+  border-bottom: 1px solid #e8eef7;
+  border-right: 1px solid #e8eef7;
+  padding: 11px 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.op-host .preview-table th:last-child,
+.op-host .preview-table td:last-child {
+  border-right: none;
+}
+
+.op-host .preview-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dark .op-host .preview-table th,
+.dark .op-host .preview-table td {
+  border-color: #2e2e2e;
+  color: #e0e0e0;
+}
+
+.op-host .preview-table thead th {
+  background: linear-gradient(135deg, #1251a3, #1976d2);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 13px 12px;
+}
+
+.op-host .preview-table tbody tr {
+  transition: background 0.15s;
+  background: #ffffff;
+}
+
+.op-host .preview-table tbody tr:hover {
+  background: #f0f6ff !important;
+}
+
+.dark .op-host .preview-table tbody tr:hover {
+  background: #2a3a50 !important;
+  color: #ffffff;
+}
+
+.op-host .preview-table tbody tr:nth-child(even) {
+  background: #f7faff;
+}
+
+.dark .op-host .preview-table tbody tr:nth-child(even) {
+  background: #1a1a1a;
+}
+
+.dark .op-host .preview-table tbody tr {
+  background: #1e1e1e;
+}
+
+.op-host .preview-table tfoot tr {
+  background: #e8f0fe;
+  border-top: 2px solid #1976d2;
+}
+
+.dark .op-host .preview-table tfoot tr {
+  background: #0d2a4d;
+}
+
+.op-host .preview-table tfoot td {
+  font-weight: 800;
+  color: #1565c0;
+  font-size: 13px;
+  padding: 13px 12px;
+}
+
+.op-host .preview-table tfoot td.footer-label {
+  text-align: right;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #546e7a;
+}
+
+.op-host .preview-table tfoot td.footer-total {
+  background: #1565c0;
+  color: #fff;
+  font-size: 14px;
+}
+
+.dark .op-host .preview-table tfoot td.footer-total {
+  background: #1251a3;
+  color: #e3f0ff;
+}
+
+.op-host .preview-table td.preview-name {
+  text-align: left;
+  font-weight: 700;
+  font-size: 13px;
+  color: #1a2a3a;
+  white-space: normal;
+  max-width: 300px;
+  line-height: 1.4;
+}
+
+.dark .op-host .preview-table td.preview-name {
+  color: #e0e0e0;
+}
+
+.op-host .gst-cell {
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.dark .op-host .gst-cell {
+  color: #81c784;
+}
+
+.op-host .amt-cell {
+  font-weight: 700;
+  color: #1565c0;
+}
+
+.dark .op-host .amt-cell {
+  color: #66bb6a;
+}
+
+.op-host .preview-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.op-host .btn {
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  padding: 9px 12px;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.op-host .btn:active {
+  transform: scale(0.96);
+}
+
+.op-host .continue-btn {
+  background: linear-gradient(135deg, #1565c0, #1976d2);
+  color: #fff;
+  padding: 12px 28px;
+  font-size: 14px;
+  box-shadow: 0 3px 10px rgba(21, 101, 192, 0.3);
+}
+
+.op-host .continue-btn:hover {
+  box-shadow: 0 5px 14px rgba(21, 101, 192, 0.4);
+}
+
+.op-host .submit-btn {
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  color: #fff;
+  padding: 12px 32px;
+  font-size: 14px;
+  box-shadow: 0 3px 10px rgba(46, 125, 50, 0.3);
+  margin-left: auto;
+}
+
+.op-host .submit-btn:hover:not(:disabled) {
+  box-shadow: 0 5px 14px rgba(46, 125, 50, 0.45);
+}
+
+.op-host .submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.op-host .preview-cards {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .op-host .preview-page {
+    padding: 24px 16px 60px;
+  }
+
+  .op-host .preview-header h2 {
+    font-size: 20px;
+  }
+
+  .op-host .preview-totals {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .op-host .preview-table th,
+  .op-host .preview-table td {
+    padding: 9px 8px;
+  }
+
+  /* "TOTAL PKTS", "TAXABLE AMT" etc. may break onto two lines here. */
+  .op-host .preview-table thead th {
+    white-space: normal;
+    font-size: 10.5px;
+    letter-spacing: 0.3px;
+    padding: 10px 8px;
+  }
+
+  .op-host .preview-table tfoot td {
+    padding: 11px 8px;
+  }
+
+  .op-host .preview-table tfoot td.footer-total {
+    font-size: 13px;
+  }
+
+  /* Let columns size to their content instead of the desktop widths. */
+  .op-host .preview-table col {
+    width: auto !important;
+  }
+
+  .op-host .preview-table td.preview-name {
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 767px) {
+  .op-host .preview-page {
+    padding: 14px 12px 40px;
+  }
+
+  .op-host .preview-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .op-host .preview-header h2 {
+    font-size: 16px;
+  }
+
+  .op-host .preview-totals {
+    font-size: 10px;
+    padding: 6px 2px;
+    width: 100%;
+    box-sizing: border-box;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    background: #e3f0ff;
+    border-radius: 10px;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .op-host .preview-totals::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dark .op-host .preview-totals {
+    background: #0d2a4d;
+  }
+
+  /* Label-above-value stacked columns, like a mini version of the
+     per-product MRP/Rate/Box stat chips below — far more compact per item
+     than "Label: value" inline text, which is what makes everything fit on
+     one line without wrapping or shrinking the font further. */
+  .op-host .header-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(21, 101, 192, 0.18);
+  }
+
+  .op-host .header-stat:last-child {
+    border-right: none;
+  }
+
+  .dark .op-host .header-stat {
+    border-color: rgba(144, 202, 249, 0.18);
+  }
+
+  /* "Total Qty" is just a heading for the breakdown that follows — no
+     number of its own on mobile, where every item is label-over-value. */
+  .op-host .header-stat-qty .hs-value {
+    display: none;
+  }
+
+  .op-host .hs-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #546e7a;
+  }
+
+  .dark .op-host .hs-label {
+    color: #90caf9;
+  }
+
+  .op-host .hs-label::after {
+    content: "";
+  }
+
+  .op-host .hs-value {
+    font-size: 13px;
+    margin-top: 2px;
+    color: #1251a3;
+  }
+
+  .dark .op-host .hs-value {
+    color: #90caf9;
+  }
+
+  /* The dividers between stats are now the column borders above instead. */
+  .op-host .sep {
+    display: none;
+  }
+
+  .op-host .preview-table-wrap {
+    display: none;
+  }
+
+  .op-host .preview-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .op-host .preview-card {
+    background: #fff;
+    border: 1px solid #dce8fb;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(21, 101, 192, 0.1);
+  }
+
+  .dark .op-host .preview-card {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  .op-host .preview-card-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: linear-gradient(135deg, #1251a3, #1976d2);
+    color: #fff;
+    padding: 11px 14px;
+  }
+
+  .op-host .preview-card-netpay-badge {
+    margin-left: auto;
+    display: inline-block;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 10px;
+    padding: 5px 12px;
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+
+  .op-host .badge-label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #1565c0;
+  }
+
+  .op-host .badge-value {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: #1251a3;
+  }
+
+  .op-host .preview-card-sr {
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .op-host .preview-card-name {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .op-host .preview-card-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .op-host .preview-card-row {
+    display: flex;
+    flex-wrap: nowrap;
+    border-bottom: 1px solid #eef2f9;
+    padding: 6px 12px;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .op-host .preview-card-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dark .op-host .preview-card-row {
+    border-color: #2e3a4e;
+  }
+
+  .op-host .preview-card-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 4px;
+    border-right: 1px solid #eef2f9;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .op-host .preview-card-stat:last-child {
+    border-right: none;
+  }
+
+  .dark .op-host .preview-card-stat {
+    border-color: #2e3a4e;
+  }
+
+  .op-host .pcs-label {
+    font-size: 7px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .op-host .pcs-value {
+    font-size: 11px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .dark .op-host .pcs-value {
+    color: #e2e8f0;
+  }
+
+  .op-host .pcs-highlight {
+    color: #1565c0;
+    font-weight: 800;
+    font-size: 11px;
+  }
+
+  .op-host .preview-cards-footer {
+    background: #fff;
+    border: 1.5px solid #dce8fb;
+    border-radius: 14px;
+    padding: 6px 16px;
+    box-shadow: 0 2px 10px rgba(21, 101, 192, 0.08);
+    margin-bottom: 4px;
+  }
+
+  .dark .op-host .preview-cards-footer {
+    background: #1e293b;
+    border-color: #1a3d6b;
+  }
+
+  .op-host .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eef2f9;
+  }
+
+  .op-host .footer-row:last-child {
+    border-bottom: none;
+  }
+
+  .dark .op-host .footer-row {
+    border-color: #2e3a4e;
+  }
+
+  .op-host .footer-row-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #546e7a;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .op-host .footer-row-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .dark .op-host .footer-row-value {
+    color: #e2e8f0;
+  }
+
+  .op-host .footer-grand .footer-row-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1251a3;
+  }
+
+  .op-host .footer-grand .footer-row-value {
+    font-size: 18px;
+    font-weight: 900;
+    color: #1251a3;
+  }
+
+  .dark .op-host .footer-grand .footer-row-label,
+  .dark .op-host .footer-grand .footer-row-value {
+    color: #90caf9;
+  }
+
+  .op-host .preview-actions {
+    gap: 10px;
+  }
+
+  .op-host .continue-btn,
+  .op-host .submit-btn {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+
+/* ── Consent Modal ── */
+.op-host .consent-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.op-host .consent-modal {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22);
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+  animation: modal-pop 0.18s ease;
+}
+
+.dark .op-host .consent-modal {
+  background: #1e293b;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes modal-pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.op-host .consent-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px 14px;
+  border-bottom: 1.5px solid #e8eef7;
+}
+
+.dark .op-host .consent-modal-header {
+  border-color: #2e3a4e;
+}
+
+.op-host .consent-modal-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.op-host .consent-modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+
+.dark .op-host .consent-modal-title {
+  color: #90caf9;
+}
+
+.op-host .consent-modal-body {
+  padding: 20px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.op-host .consent-message-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.op-host .consent-message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #37474f;
+}
+
+.op-host .consent-message-hi {
+  font-weight: 700;
+}
+
+.dark .op-host .consent-message {
+  color: #cdd9e5;
+}
+
+.op-host .consent-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.op-host .consent-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #1565c0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.op-host .consent-checkbox-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.dark .op-host .consent-checkbox-text {
+  color: #e2e8f0;
+}
+
+.op-host .consent-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 20px 18px;
+  border-top: 1.5px solid #e8eef7;
+}
+
+.dark .op-host .consent-modal-footer {
+  border-color: #2e3a4e;
+}
+
+.op-host .consent-cancel-btn {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 9px 22px;
+  font-size: 13px;
+}
+
+.op-host .consent-cancel-btn:hover {
+  background: #e2e8f0;
+}
+
+.dark .op-host .consent-cancel-btn {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.dark .op-host .consent-cancel-btn:hover {
+  background: #3e4f63;
+}
+
+.op-host .consent-ok-btn {
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  color: #fff;
+  padding: 9px 28px;
+  font-size: 13px;
+  box-shadow: 0 3px 10px rgba(46, 125, 50, 0.3);
+}
+
+.op-host .consent-ok-btn:hover:not(:disabled) {
+  box-shadow: 0 5px 14px rgba(46, 125, 50, 0.45);
+}
+
+.op-host .consent-ok-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
