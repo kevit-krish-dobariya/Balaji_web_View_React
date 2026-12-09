@@ -1,0 +1,1 @@
+function e(e){let t=typeof e==`string`?parseFloat(e):e;return isNaN(t)?``:t.toLocaleString(`en-IN`,{minimumFractionDigits:2,maximumFractionDigits:2})}export{e as t};
